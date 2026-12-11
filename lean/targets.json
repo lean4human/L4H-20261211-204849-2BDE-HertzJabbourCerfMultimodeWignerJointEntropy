@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204849-2BDE-HertzJabbourCerfMultimodeWignerJointEntropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following conjecture. For every positive integer $n$, every $\\hbar>0$, and every $n$-mode quantum state $\\rho$ whose Wigner function $W_\\rho$ is nonnegative at every point of phase space,\n$$\nh(W_\\rho)=-\\int_{\\mathbb R^{2n}} W_\\rho(x,p)\\ln W_\\rho(x,p)\\,d x\\,d p\n\\ \\ge\\ n\\ln(\\pi e\\hbar).\n$$\nHere $x,p\\in\\mathbb R^n$ are the position and momentum coordinates. The entropy is taken over all the coordinates jointly, with $0\\ln 0=0$.",
+          "title": "Hertz–Jabbour–Cerf conjecture on multimode Wigner joint entropy",
+          "value": "This conjecture gives a proposed sharp lower bound on the joint phase-space entropy of every multimode state with a nonnegative Wigner function, including correlated states. Pure Gaussian states attain the proposed bound in every mode dimension."
+        },
+        "zh": {
+          "statement": "证明或否证如下猜想。对每个正整数 $n$、每个 $\\hbar>0$ 以及每个维格纳函数 $W_\\rho$ 在相空间逐点非负的 $n$ 模量子态 $\\rho$，均有\n$$\nh(W_\\rho)=-\\int_{\\mathbb R^{2n}} W_\\rho(x,p)\\ln W_\\rho(x,p)\\,d x\\,d p\n\\ \\ge\\ n\\ln(\\pi e\\hbar).\n$$\n其中 $x,p\\in\\mathbb R^n$ 分别是位置和动量坐标。熵对全部坐标联合计算，约定 $0\\ln 0=0$。",
+          "title": "赫兹、贾布尔和瑟夫的多模维格纳联合熵猜想",
+          "value": "该猜想为维格纳函数非负的任意多模量子态给出一个候选最优联合相空间熵下界，适用于含有模间关联的态。任意模数的纯高斯态均达到所提下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anaelle Hertz",
+          "Michael G. Jabbour",
+          "Nicolas J. Cerf"
+        ],
+        "locator": "Section Three, subsection D, page eight, equation fifty-four. Section Four, page ten, discusses the conjecture and its multimode extension.",
+        "path": "README.md",
+        "prior_credit": "Hertz, Jabbour and Cerf explicitly propose the joint entropy bound in their 2017 paper. They state the multimode inequality and identify all pure Gaussian states as attaining its bound.",
+        "revision": "ae419b0ed3ce09e230cea1b3bf36a0b6793c2b50",
+        "sha256": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434"
+      },
+      "state": "preparing",
+      "target_digest": "801ec45a63ecb2ebf444b874fc58cbf1a1f62ad891bd5f0907e4f5c1f3f14c7d"
+    }
+  }
 }

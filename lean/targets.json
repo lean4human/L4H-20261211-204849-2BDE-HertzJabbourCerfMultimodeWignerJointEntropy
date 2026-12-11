@@ -24,6 +24,30 @@
           "value": "该猜想为维格纳函数非负的任意多模量子态给出一个候选最优联合相空间熵下界，适用于含有模间关联的态。任意模数的纯高斯态均达到所提下界。"
         }
       },
+      "review": {
+        "boundary_cases": "One mode is included. Vanishing Wigner values contribute zero to entropy. A positive infinite entropy satisfies the lower bound, and zero weights permit finite ensembles.",
+        "correspondence": {
+          "conclusion": "The joint differential entropy is at least the mode count times the natural logarithm of pi, Euler’s number and the reduced Planck constant multiplied together.",
+          "correspondence": "The real part of the Wigner kernel integrates to the real Wigner value. Unit mass and the uniform Wigner bound make the shifted extended integral equivalent to the published entropy lower bound.",
+          "definitions": "Equation eight fixes the Wigner transform convention and equation twenty defines the joint differential entropy. Countable normalized wavefunction ensembles represent trace-one positive operators in the target.",
+          "hypotheses": "The mode count and reduced Planck constant are positive. The density operator is arbitrary subject to its full Wigner function being nonnegative at every point.",
+          "reviewer": "site-review-yNQsxk8LM4k5zgww_OJsBSoYbShrnAcR8z_M8HIcWxM",
+          "scope": "Equation fifty-four extends the one-mode conjecture in equation twenty-two. It covers arbitrary multimode correlations. The separate assertion in equation fifty-five concerns covariance-corrected marginal entropies.",
+          "source_statement": "Section Three, subsection D, page eight, equation fifty-four of the 2017 version states the joint phase-space entropy lower bound for all states with an everywhere nonnegative Wigner function."
+        },
+        "dependencies": "The correspondence uses the spectral theorem, the Wigner transform normalization for density operators, Cauchy–Schwarz for the pointwise bound, and a finite shift of the entropy with unit mass.",
+        "domains": "Positive natural mode counts, positive real reduced Planck constants and trace-one positive operators on the complex square-integrable space over the position coordinates. The full phase space has two real coordinates per mode.",
+        "evidence": {
+          "audit_sha256": "41c0d1e2a0ea17fd6c60deebf5e0d242315511e15dc311387cd1409f025a345c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e6df1bc94583c7ad1e6034aaa34e7eb45bf89b97f73daeccb98aadc6891ae89e"
+        },
+        "nonvacuity": "Pure Gaussian vacuum products have everywhere positive Wigner functions and attain the proposed bound for every positive mode count and scale.",
+        "preparer": "site-publication-ae419b0ed3ce09e230cea1b3bf36a0b6793c2b50",
+        "reviewer": "site-review-yNQsxk8LM4k5zgww_OJsBSoYbShrnAcR8z_M8HIcWxM",
+        "source_sha256": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434",
+        "target_digest": "801ec45a63ecb2ebf444b874fc58cbf1a1f62ad891bd5f0907e4f5c1f3f14c7d"
+      },
       "source": {
         "authors": [
           "Anaelle Hertz",
@@ -36,7 +60,7 @@
         "revision": "ae419b0ed3ce09e230cea1b3bf36a0b6793c2b50",
         "sha256": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "801ec45a63ecb2ebf444b874fc58cbf1a1f62ad891bd5f0907e4f5c1f3f14c7d"
     }
   }

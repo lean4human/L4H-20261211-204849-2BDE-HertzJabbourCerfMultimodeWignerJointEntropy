@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove the following conjecture. For every positive integer $n$, every $\\hbar>0$, and every $n$-mode quantum state $\\rho$ whose Wigner function $W_\\rho$ is nonnegative at every point of phase space,\n$$\nh(W_\\rho)=-\\int_{\\mathbb R^{2n}} W_\\rho(x,p)\\ln W_\\rho(x,p)\\,d x\\,d p\n\\ \\ge\\ n\\ln(\\pi e\\hbar).\n$$\nHere $x,p\\in\\mathbb R^n$ are the position and momentum coordinates. The entropy is taken over all the coordinates jointly, with $0\\ln 0=0$.",
+      "id": "mode-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n  ∀ (hbar : ℝ), 0 < hbar →\n    let Configuration := Fin n → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state $\\rho$ is a positive trace-class operator of trace one on $L^2(\\mathbb R^n;\\mathbb C)$. It can be expressed as a countable mixture of unit wavefunctions $\\psi_j$ with weights $a_j\\ge 0$ and $\\sum_j a_j=1$. With the normalization of the paper, its Wigner function is",
+      "id": "quantum-state",
+      "lean_fragment": "    ∀ (weights : ℕ → ℝ) (wavefunctions : ℕ → Configuration → ℂ),\n      Summable weights →\n      (∀ j, 0 ≤ weights j) →\n      tsum weights = 1 →\n      (∀ j, Measurable (wavefunctions j)) →\n      (∀ j,\n        let normSq := fun x : Configuration => ‖wavefunctions j x‖ ^ (2 : ℕ)\n        MeasureTheory.Integrable normSq MeasureTheory.volume ∧\n          MeasureTheory.integral MeasureTheory.volume normSq = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nW_\\rho(x,p)\n=\\frac{1}{(2\\pi\\hbar)^n}\\sum_j a_j\n \\int_{\\mathbb R^n} e^{-\\mathrm i\\,p\\cdot y/\\hbar}\n \\psi_j(x+y/2)\\,\\overline{\\psi_j(x-y/2)}\\,d y.\n$$",
+      "id": "wigner-transform",
+      "lean_fragment": "      let pureWigner := fun (psi : Configuration → ℂ) (x p : Configuration) =>\n        let integrand := fun y : Configuration =>\n          let pairing := Finset.sum Finset.univ (fun i : Fin n => p i * y i)\n          Complex.exp (-Complex.I * Complex.ofReal (pairing / hbar)) *\n            psi (fun i => x i + y i / 2) * star (psi (fun i => x i - y i / 2))\n        Complex.re (MeasureTheory.integral MeasureTheory.volume integrand) /\n          (2 * Real.pi * hbar) ^ n\n      let wigner := fun r : Configuration × Configuration =>\n        tsum (fun j : ℕ => weights j * pureWigner (wavefunctions j) r.1 r.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the following conjecture. For every positive integer $n$, every $\\hbar>0$, and every $n$-mode quantum state $\\rho$ whose Wigner function $W_\\rho$ is nonnegative at every point of phase space,",
+      "id": "pointwise-nonnegativity",
+      "lean_fragment": "      let wigner := fun r : Configuration × Configuration =>\n        tsum (fun j : ℕ => weights j * pureWigner (wavefunctions j) r.1 r.2)\n      (∀ r, 0 ≤ wigner r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nh(W_\\rho)=-\\int_{\\mathbb R^{2n}} W_\\rho(x,p)\\ln W_\\rho(x,p)\\,d x\\,d p\n\\ \\ge\\ n\\ln(\\pi e\\hbar).\n$$\nHere $x,p\\in\\mathbb R^n$ are the position and momentum coordinates. The entropy is taken over all the coordinates jointly, with $0\\ln 0=0$.",
+      "id": "joint-entropy-bound",
+      "lean_fragment": "      let upperBound : ℝ := ((Real.pi * hbar) ^ n)⁻¹\n      (n : ENNReal) ≤ MeasureTheory.lintegral MeasureTheory.volume\n        (fun r => ENNReal.ofReal (wigner r * Real.log (upperBound / wigner r)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonnegative $W_\\rho$ integrates to one. By Cauchy–Schwarz it is bounded above by $B=(\\pi\\hbar)^{-n}$. The entropy therefore has a well-defined extended value, including $+\\infty$. The Lean target uses the equivalent inequality\n$$\n\\int_{\\mathbb R^{2n}} W_\\rho(x,p)\\ln\\!\\left(\\frac{B}{W_\\rho(x,p)}\\right)\\,d x\\,d p\\ \\ge\\ n,\n$$\nwith the integrand set to zero where $W_\\rho=0$. This follows by subtracting $n\\ln(\\pi\\hbar)$ from both sides of the conjectured inequality.",
+      "id": "extended-entropy-and-zero",
+      "lean_fragment": "      let upperBound : ℝ := ((Real.pi * hbar) ^ n)⁻¹\n      (n : ENNReal) ≤ MeasureTheory.lintegral MeasureTheory.volume\n        (fun r => ENNReal.ofReal (wigner r * Real.log (upperBound / wigner r)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae419b0ed3ce09e230cea1b3bf36a0b6793c2b50",
+  "reading": {
+    "en": {
+      "contribution": "The formal target covers every state with an everywhere nonnegative Wigner function through normalized countable ensembles. A shifted nonnegative integral expresses the joint entropy bound and allows positive infinite entropy.",
+      "credit": "Anaelle Hertz, Michael G. Jabbour and Nicolas J. Cerf proposed the multimode bound in their 2017 paper, in Section Three, subsection D, equation fifty-four. They identified all multimode pure Gaussian states as attaining the proposed bound and left a proof of the conjecture for further work.",
+      "motivation": "The joint Wigner entropy gives a proposed sharp lower bound for every number of modes and is invariant under displacements and symplectic changes of coordinates. This tests a form of uncertainty that accounts for correlations throughout phase space.",
+      "statement": "Prove or disprove the following conjecture. For every positive integer $n$, every $\\hbar>0$, and every $n$-mode quantum state $\\rho$ whose Wigner function $W_\\rho$ is nonnegative at every point of phase space,\n$$\nh(W_\\rho)=-\\int_{\\mathbb R^{2n}} W_\\rho(x,p)\\ln W_\\rho(x,p)\\,d x\\,d p\n\\ \\ge\\ n\\ln(\\pi e\\hbar).\n$$\nHere $x,p\\in\\mathbb R^n$ are the position and momentum coordinates. The entropy is taken over all the coordinates jointly, with $0\\ln 0=0$.",
+      "title": "Hertz–Jabbour–Cerf conjecture on multimode Wigner joint entropy"
+    },
+    "zh": {
+      "contribution": "形式化用归一化的可数波函数系综表示全部维格纳函数逐点非负的量子态，并通过减去有限常数后得到的非负积分表达联合熵下界，允许联合熵为正无穷。",
+      "credit": "阿娜埃尔·赫兹、迈克尔·贾布尔和尼古拉·瑟夫在二〇一七年论文第三节 D 小节的式五十四提出多模猜想，指出所有多模纯高斯态均达到所提界，并将猜想的证明留待后续研究。",
+      "motivation": "联合维格纳熵在相空间平移和辛变换下保持不变。该猜想为任意模数提出一个可达到的下界，把各模的位置和动量以及模间关联纳入同一熵量。",
+      "statement": "证明或否证如下猜想。对每个正整数 $n$、每个 $\\hbar>0$ 以及每个维格纳函数 $W_\\rho$ 在相空间逐点非负的 $n$ 模量子态 $\\rho$，均有\n$$\nh(W_\\rho)=-\\int_{\\mathbb R^{2n}} W_\\rho(x,p)\\ln W_\\rho(x,p)\\,d x\\,d p\n\\ \\ge\\ n\\ln(\\pi e\\hbar).\n$$\n其中 $x,p\\in\\mathbb R^n$ 分别是位置和动量坐标。熵对全部坐标联合计算，约定 $0\\ln 0=0$。",
+      "title": "赫兹、贾布尔和瑟夫的多模维格纳联合熵猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204849-2BDE-HertzJabbourCerfMultimodeWignerJointEntropy",
+  "review_scope": {
+    "boundary_cases": "One mode is included. Vanishing Wigner values contribute zero to entropy. A positive infinite entropy satisfies the lower bound, and zero weights permit finite ensembles.",
+    "correspondence": {
+      "conclusion": "The joint differential entropy is at least the mode count times the natural logarithm of pi, Euler’s number and the reduced Planck constant multiplied together.",
+      "correspondence": "The real part of the Wigner kernel integrates to the real Wigner value. Unit mass and the uniform Wigner bound make the shifted extended integral equivalent to the published entropy lower bound.",
+      "definitions": "Equation eight fixes the Wigner transform convention and equation twenty defines the joint differential entropy. Countable normalized wavefunction ensembles represent trace-one positive operators in the target.",
+      "hypotheses": "The mode count and reduced Planck constant are positive. The density operator is arbitrary subject to its full Wigner function being nonnegative at every point.",
+      "reviewer": "site-review-yNQsxk8LM4k5zgww_OJsBSoYbShrnAcR8z_M8HIcWxM",
+      "scope": "Equation fifty-four extends the one-mode conjecture in equation twenty-two. It covers arbitrary multimode correlations. The separate assertion in equation fifty-five concerns covariance-corrected marginal entropies.",
+      "source_statement": "Section Three, subsection D, page eight, equation fifty-four of the 2017 version states the joint phase-space entropy lower bound for all states with an everywhere nonnegative Wigner function."
+    },
+    "dependencies": "The correspondence uses the spectral theorem, the Wigner transform normalization for density operators, Cauchy–Schwarz for the pointwise bound, and a finite shift of the entropy with unit mass.",
+    "domains": "Positive natural mode counts, positive real reduced Planck constants and trace-one positive operators on the complex square-integrable space over the position coordinates. The full phase space has two real coordinates per mode.",
+    "nonvacuity": "Pure Gaussian vacuum products have everywhere positive Wigner functions and attain the proposed bound for every positive mode count and scale.",
+    "preparer": "site-publication-ae419b0ed3ce09e230cea1b3bf36a0b6793c2b50",
+    "reviewer": "site-review-yNQsxk8LM4k5zgww_OJsBSoYbShrnAcR8z_M8HIcWxM",
+    "source_sha256": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434",
+    "target_digest": "801ec45a63ecb2ebf444b874fc58cbf1a1f62ad891bd5f0907e4f5c1f3f14c7d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anaelle Hertz",
+      "Michael G. Jabbour",
+      "Nicolas J. Cerf"
+    ],
+    "locator": "Section Three, subsection D, page eight, equation fifty-four. Section Four, page ten, discusses the conjecture and its multimode extension.",
+    "path": "README.md",
+    "prior_credit": "Hertz, Jabbour and Cerf explicitly propose the joint entropy bound in their 2017 paper. They state the multimode inequality and identify all pure Gaussian states as attaining its bound.",
+    "revision": "ae419b0ed3ce09e230cea1b3bf36a0b6793c2b50",
+    "sha256": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434"
+  },
+  "source_digest": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434",
+  "sources": {
+    "README.md": {
+      "sha256": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n  ∀ (hbar : ℝ), 0 < hbar →\n    let Configuration := Fin n → ℝ\n    ∀ (weights : ℕ → ℝ) (wavefunctions : ℕ → Configuration → ℂ),\n      Summable weights →\n      (∀ j, 0 ≤ weights j) →\n      tsum weights = 1 →\n      (∀ j, Measurable (wavefunctions j)) →\n      (∀ j,\n        let normSq := fun x : Configuration => ‖wavefunctions j x‖ ^ (2 : ℕ)\n        MeasureTheory.Integrable normSq MeasureTheory.volume ∧\n          MeasureTheory.integral MeasureTheory.volume normSq = 1) →\n      let pureWigner := fun (psi : Configuration → ℂ) (x p : Configuration) =>\n        let integrand := fun y : Configuration =>\n          let pairing := Finset.sum Finset.univ (fun i : Fin n => p i * y i)\n          Complex.exp (-Complex.I * Complex.ofReal (pairing / hbar)) *\n            psi (fun i => x i + y i / 2) * star (psi (fun i => x i - y i / 2))\n        Complex.re (MeasureTheory.integral MeasureTheory.volume integrand) /\n          (2 * Real.pi * hbar) ^ n\n      let wigner := fun r : Configuration × Configuration =>\n        tsum (fun j : ℕ => weights j * pureWigner (wavefunctions j) r.1 r.2)\n      (∀ r, 0 ≤ wigner r) →\n      let upperBound : ℝ := ((Real.pi * hbar) ^ n)⁻¹\n      (n : ENNReal) ≤ MeasureTheory.lintegral MeasureTheory.volume\n        (fun r => ENNReal.ofReal (wigner r * Real.log (upperBound / wigner r)))\n",
+    "state": "preparing",
+    "target_digest": "801ec45a63ecb2ebf444b874fc58cbf1a1f62ad891bd5f0907e4f5c1f3f14c7d"
+  },
+  "target_id": "proposition"
+}

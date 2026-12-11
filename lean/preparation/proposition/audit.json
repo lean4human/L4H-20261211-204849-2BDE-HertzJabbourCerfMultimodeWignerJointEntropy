@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One mode recovers equation twenty-two. The positive domain excludes zero modes and a vanishing Planck constant.",
+      "clause": "mode-domain",
+      "conclusion": "For every permitted mode count and scale, the ensuing implication asks for the same joint entropy lower bound with its corresponding scale and dimension.",
+      "definitions": "One copy of the real coordinate space gives positions and a second copy gives momenta. Their product is the full phase space.",
+      "dependencies": "The coordinate product uses ordinary Lebesgue volume. Putting all positions first is a volume-preserving permutation of the interleaved coordinates in the paper.",
+      "hypotheses": "Positivity of the mode count and positivity of the reduced Planck constant are the two domain guards at the start of the declaration.",
+      "nonvacuity": "A product of vacuum Gaussian states exists for every permitted mode count and positive value of the reduced Planck constant.",
+      "quantifiers": "The target universally quantifies over positive natural mode counts and positive real values of the reduced Planck constant.",
+      "scope_and_credit": "Section Three, subsection D of Hertz, Jabbour and Cerf states the full multimode extension in equation fifty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite ensembles and pure states are covered by zero padding with arbitrary unit wavefunctions. Positive trace-class operators on this separable space also admit countable spectral ensembles.",
+      "clause": "quantum-state",
+      "conclusion": "The universal statement for ensembles is a statement for all physical states after taking their Wigner transforms. Orthogonality is needed only to choose a spectral representation.",
+      "definitions": "A state on the complex square-integrable wavefunction space is a positive trace-class operator of trace one. Each normalized wavefunction gives a rank-one state.",
+      "dependencies": "The spectral theorem supplies a countable decomposition of every density operator. Conversely, the positive rank-one sum converges in trace norm since the trace norms sum to one.",
+      "hypotheses": "The weights are summable, nonnegative and have sum one. Each wavefunction is measurable with integrable squared norm of integral one.",
+      "nonvacuity": "A unit vacuum wavefunction with one weight equal to one and every other weight zero satisfies the state premises.",
+      "quantifiers": "For each mode count and scale, Lean quantifies over every countable family of real weights and complex wavefunctions satisfying the stated premises.",
+      "scope_and_credit": "The countable ensemble encodes the quantum states of the original conjecture and covers correlated states and mixed states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sign reversal of the displacement conjugates the integrand and preserves volume, so taking the real part retains the integral. Changes on null sets of a wavefunction leave each displacement integral unchanged.",
+      "clause": "wigner-transform",
+      "conclusion": "The real-valued sum in Lean represents the Wigner function of the density operator. It is the function used in the pointwise premise and in the joint entropy.",
+      "definitions": "The integrand uses the negative Fourier phase, the wavefunction at the positive half displacement and the conjugate wavefunction at the negative half displacement.",
+      "dependencies": "The factor per mode is the reciprocal of twice pi times the reduced Planck constant. Linearity and the uniform bound justify taking the trace-norm ensemble sum pointwise.",
+      "hypotheses": "Cauchy–Schwarz gives absolute integrability in the displacement variable for each normalized wavefunction and uniformly bounds each pure Wigner value.",
+      "nonvacuity": "At one mode the denominator and Fourier phase reduce to those in equation eight, and the vacuum example gives a positive transform.",
+      "quantifiers": "The transform is evaluated at every position and momentum pair. The kernel is integrated over every real displacement and then summed over the entire ensemble.",
+      "scope_and_credit": "Equation eight in Section Two, subsection B gives the paper’s Wigner convention. Equation fifty-four applies it on the full multimode phase space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zeros of the Wigner function are permitted. Its pure-state summands can take negative values whenever the weighted sum still obeys the premise.",
+      "clause": "pointwise-nonnegativity",
+      "conclusion": "Once the pointwise premise holds, the Wigner function is a probability density and enters the conjectured joint lower bound.",
+      "definitions": "The relevant real function is the weighted sum of the pure-state Wigner transforms defined by the preceding integral.",
+      "dependencies": "Wigner normalization for a trace-one state identifies the nonnegative transform as a normalized density. The standard coordinate marginal is the position probability density.",
+      "hypotheses": "Lean uses a non-strict comparison with zero at every coordinate pair. The premise is imposed on the mixture as a whole.",
+      "nonvacuity": "A product vacuum Gaussian has a positive phase-space density at every point, so the pointwise premise has witnesses for every mode count.",
+      "quantifiers": "The nonnegativity premise applies to the Wigner function of the full state at every point of its complete phase space.",
+      "scope_and_credit": "Equation fifty-four and the first formulation of equation twenty-two expressly restrict this joint entropy claim to everywhere nonnegative Wigner functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state attaining the Gaussian entropy value gives equality. A positive infinite joint entropy also satisfies the finite lower bound.",
+      "clause": "joint-entropy-bound",
+      "conclusion": "Subtracting the mode count times the logarithm of pi times the reduced Planck constant gives the Lean inequality with the mode count on the lower side.",
+      "definitions": "The source uses minus the integral of the density times its natural logarithm. Lean uses the logarithm of the ratio of the uniform upper bound to the density.",
+      "dependencies": "The entropy shift uses unit mass and the identity that the natural logarithm of Euler’s number is one. Coordinate regrouping preserves the integral.",
+      "hypotheses": "A nonnegative trace-one Wigner density has mass one. Its upper bound is the reciprocal of the mode-count power of the product of pi and the reduced Planck constant.",
+      "nonvacuity": "The product vacuum density is Gaussian with each coordinate variance equal to half the reduced Planck constant. Its joint entropy is the proposed threshold.",
+      "quantifiers": "The required lower bound holds for every admitted state, with its full position and momentum coordinates integrated together.",
+      "scope_and_credit": "Equation twenty defines joint differential entropy and equation fifty-four states the lower bound. The original authors identify Gaussian pure states as attaining it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero density Lean’s total division and logarithm give a zero product, matching the continuous extension. At the density upper bound the logarithmic ratio is zero.",
+      "clause": "extended-entropy-and-zero",
+      "conclusion": "The extended integral is the joint entropy minus the finite logarithmic shift. Comparing it to the mode count preserves the direction of the proposed lower bound.",
+      "definitions": "The shifted entropy integrates a nonnegative real integrand as an extended nonnegative real. The density multiplied by the logarithm is assigned zero where the density vanishes.",
+      "dependencies": "Positivity and the upper bound make the shifted integrand nonnegative, so the conversion to extended nonnegative reals preserves every value before taking the integral.",
+      "hypotheses": "The Wigner upper bound gives a log ratio greater than or equal to zero when the density is positive. The density has unit mass.",
+      "nonvacuity": "Vacuum Gaussian states have finite entropy. Allowing positive infinite values preserves the range of the published statement over all eligible states.",
+      "quantifiers": "Every state in the pointwise nonnegative domain is included, including states whose joint differential entropy is positive infinite.",
+      "scope_and_credit": "The extended-value convention implements equations twenty and fifty-four for their full domain. The entropy rewrite is part of this formalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e6df1bc94583c7ad1e6034aaa34e7eb45bf89b97f73daeccb98aadc6891ae89e",
+  "repository": "lean4human/L4H-20261211-204849-2BDE-HertzJabbourCerfMultimodeWignerJointEntropy",
+  "reviewer_operation": "site-review-yNQsxk8LM4k5zgww_OJsBSoYbShrnAcR8z_M8HIcWxM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the all-state quantifier on pointwise nonnegative Wigner functions from equation fifty-four, the full multimode phase-space domain, the Wigner normalization from equation eight and the entropy definition from equation twenty. The target encodes all density operators by normalized ensembles and compares the shifted joint entropy in the same direction, with the finite shift justified by unit mass. Equation twenty-two is the one-mode specialization. The neighboring marginal entropy assertion has its own separate equation and is outside the reviewed claim.",
+  "source_digest": "ad9bc3d626caeb99bcc7345333fa38e3dced6dbce7e3915cbff65556e7976434",
+  "target_id": "proposition"
+}
